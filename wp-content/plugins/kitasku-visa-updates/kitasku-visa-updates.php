@@ -37,7 +37,7 @@ function kvu_activate() {
 	if ( ! wp_next_scheduled( 'kvu_weekly_digest' ) ) {
 		// Senin dini hari waktu situs.
 		$next = strtotime( 'next monday 03:00', current_time( 'timestamp' ) ) - (int) ( get_option( 'gmt_offset' ) * HOUR_IN_SECONDS );
-		wp_schedule_event( $next, 'weekly', 'kvu_weekly_digest' );
+		wp_schedule_event( $next, 'kvu_twice_weekly', 'kvu_weekly_digest' );
 	}
 }
 
@@ -52,6 +52,8 @@ add_filter(
 		if ( ! isset( $s['weekly'] ) ) {
 			$s['weekly'] = array( 'interval' => WEEK_IN_SECONDS, 'display' => 'Mingguan' );
 		}
+		// 2× seminggu; posting baru hanya dibuat bila ada >= 3 berita relevan yang belum pernah dimuat.
+		$s['kvu_twice_weekly'] = array( 'interval' => (int) ( 3.5 * DAY_IN_SECONDS ), 'display' => '2x seminggu' );
 		return $s;
 	}
 );
@@ -65,8 +67,9 @@ add_action(
 		if ( ! wp_next_scheduled( 'kvu_sync_batch' ) ) {
 			wp_schedule_event( time() + 300, 'hourly', 'kvu_sync_batch' );
 		}
-		if ( ! wp_next_scheduled( 'kvu_weekly_digest' ) ) {
-			wp_schedule_event( time() + DAY_IN_SECONDS, 'weekly', 'kvu_weekly_digest' );
+		if ( 'kvu_twice_weekly' !== wp_get_schedule( 'kvu_weekly_digest' ) ) {
+			wp_clear_scheduled_hook( 'kvu_weekly_digest' );
+			wp_schedule_event( time() + DAY_IN_SECONDS, 'kvu_twice_weekly', 'kvu_weekly_digest' );
 		}
 	}
 );

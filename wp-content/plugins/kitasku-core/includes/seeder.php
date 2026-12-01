@@ -16,8 +16,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Naikkan angka ini bila menambah artikel/konten seed baru → situs yang sudah ter-setup otomatis menambahkannya.
+const KITASKU_CONTENT_V = 2;
+
 add_action( 'kitasku_seed_tick', 'kitasku_seed_tick' );
 add_action( 'admin_init', 'kitasku_seed_maybe_continue' );
+add_action( 'init', 'kitasku_seed_maybe_upgrade', 20 );
+
+function kitasku_seed_maybe_upgrade() {
+	$st = get_option( 'kitasku_seed_state' );
+	if ( is_array( $st ) && ! empty( $st['done'] ) && (int) get_option( 'kitasku_content_v', 0 ) < KITASKU_CONTENT_V ) {
+		update_option( 'kitasku_seed_state', array( 'stage' => 'posts', 'offset' => 0, 'done' => false ), false );
+		if ( ! wp_next_scheduled( 'kitasku_seed_tick' ) ) {
+			wp_schedule_single_event( time() + 5, 'kitasku_seed_tick' );
+		}
+	}
+}
 
 function kitasku_seed_maybe_continue() {
 	$st = get_option( 'kitasku_seed_state' );
@@ -87,8 +101,14 @@ function kitasku_seed_tick() {
 				$st['offset']++;
 			}
 			if ( $st['offset'] >= $total ) {
-				$st['stage'] = 'menus';
+				$st['stage']  = 'posts';
+				$st['offset'] = 0;
 			}
+			break;
+
+		case 'posts':
+			kitasku_seed_posts();
+			$st['stage'] = 'menus';
 			break;
 
 		case 'menus':
@@ -98,6 +118,7 @@ function kitasku_seed_tick() {
 
 		case 'options':
 			kitasku_seed_options();
+			update_option( 'kitasku_content_v', KITASKU_CONTENT_V, false );
 			$st['done'] = true;
 			flush_rewrite_rules();
 			do_action( 'kitasku_seed_complete' );
@@ -310,3 +331,57 @@ add_shortcode(
 		return '<p>Telusuri seluruh <a href="' . esc_url( get_post_type_archive_link( 'layanan' ) ) . '">katalog layanan visa &amp; izin tinggal</a>.</p>';
 	}
 );
+
+
+/**
+ * Artikel panduan (create-if-missing berdasarkan slug) + perbaikan tautan internal /blog/slug/.
+ */
+function kitasku_term_id( $name, $tax = 'category' ) {
+	$t = term_exists( $name, $tax );
+	if ( ! $t ) {
+		$t = wp_insert_term( $name, $tax );
+	}
+	return is_wp_error( $t ) ? 0 : (int) ( is_array( $t ) ? $t['term_id'] : $t );
+}
+
+function kitasku_seed_posts() {
+	$arts = require KITASKU_CORE_DIR . 'data/articles.php';
+	$admin = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) );
+	$new   = array();
+	foreach ( $arts as $a ) {
+		if ( get_page_by_path( $a['slug'], OBJECT, 'post' ) ) {
+			continue;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'     => 'post',
+				'post_status'   => 'publish',
+				'post_name'     => $a['slug'],
+				'post_title'    => $a['title'],
+				'post_excerpt'  => $a['excerpt'],
+				'post_content'  => $a['content'],
+				'post_author'   => $admin ? (int) $admin[0] : 0,
+				'post_category' => array_filter( array( kitasku_term_id( $a['cat'] ) ) ),
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			$new[] = $id;
+			if ( ! empty( $a['kw'] ) ) {
+				update_post_meta( $id, '_kseo_focus', $a['kw'] );
+			}
+		}
+	}
+	// Pass kedua: ubah /blog/slug/ menjadi permalink asli (aman untuk struktur permalink apa pun).
+	foreach ( $new as $id ) {
+		$c = get_post_field( 'post_content', $id );
+		$c = preg_replace_callback(
+			'#href="/blog/([a-z0-9-]+)/"#',
+			function ( $m ) {
+				$p = get_page_by_path( $m[1], OBJECT, 'post' );
+				return 'href="' . esc_url( $p ? get_permalink( $p ) : home_url( '/blog/' ) ) . '"';
+			},
+			$c
+		);
+		wp_update_post( array( 'ID' => $id, 'post_content' => $c ) );
+	}
+}

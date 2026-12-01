@@ -20,6 +20,10 @@ python scripts/build_zips.py          # → dist/*.zip (unggah via wp-admin)
 ```
 Panduan lengkap: [docs/DEPLOY-RUMAHWEB.md](docs/DEPLOY-RUMAHWEB.md) · Strategi SEO yang jujur: [docs/SEO-PLAYBOOK.md](docs/SEO-PLAYBOOK.md)
 
+## Kredit foto
+
+Foto hero/section dari Pexels (lisensi Pexels): lihat `wp-content/themes/kitasku/assets/img/photos/CREDITS.txt`.
+
 ## Prinsip desain
 
 - **Data resmi, bukan karangan.** Biaya PNBP, masa tinggal, penjamin, dan proses tiap visa berasal dari imigrasi.go.id (snapshot + sinkron otomatis), lengkap dengan tanggal cek dan tautan sumber.

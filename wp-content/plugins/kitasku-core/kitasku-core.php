@@ -24,6 +24,7 @@ require_once KITASKU_CORE_DIR . 'includes/helpers.php';
 require_once KITASKU_CORE_DIR . 'includes/post-types.php';
 require_once KITASKU_CORE_DIR . 'includes/settings.php';
 require_once KITASKU_CORE_DIR . 'includes/lead.php';
+require_once KITASKU_CORE_DIR . 'includes/data-shortcodes.php';
 require_once KITASKU_CORE_DIR . 'includes/seeder.php';
 require_once KITASKU_CORE_DIR . 'includes/updater.php';
 

@@ -105,7 +105,7 @@
   $$('[data-k-form]').forEach(function (f) {
     f.addEventListener('submit', function () {
       var b = $('button[type=submit]', f);
-      if (b) { b.disabled = true; b.textContent = 'Mengirim…'; }
+      if (b) { b.disabled = true; var sp = $('span', b); if (sp) { sp.textContent = 'Mengirim…'; } }
     });
   });
 })();

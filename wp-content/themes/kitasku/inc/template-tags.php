@@ -275,3 +275,20 @@ function kitasku_format_date_id( $iso ) {
 	$t = strtotime( $iso );
 	return $t ? kitasku_date_id( $t ) : '';
 }
+
+/**
+ * Foto tema (WebP + JPG fallback). $name = nama berkas tanpa ekstensi di assets/img/photos.
+ */
+function kitasku_photo( $name, $alt, $w, $h, $class = '', $eager = false ) {
+	$base = KITASKU_THEME_URI . '/assets/img/photos/' . $name;
+	$img  = '<img src="' . esc_url( $base . '.jpg' ) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr( $alt ) . '" decoding="async"' . ( $eager ? ' fetchpriority="high"' : ' loading="lazy"' ) . '>';
+	return '<picture class="k-photo ' . esc_attr( $class ) . '"><source type="image/webp" srcset="' . esc_url( $base . '.webp' ) . '">' . $img . '</picture>';
+}
+
+/**
+ * Foto cadangan untuk artikel tanpa gambar unggulan (berputar menurut ID).
+ */
+function kitasku_fallback_photo_name( $post_id ) {
+	$set = array( 'rapat-tim', 'konsultasi-hero', 'dokumen-luar' );
+	return $set[ (int) $post_id % count( $set ) ];
+}

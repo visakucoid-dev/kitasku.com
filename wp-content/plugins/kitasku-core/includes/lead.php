@@ -70,7 +70,7 @@ add_shortcode(
 				<textarea name="k_message" rows="4" maxlength="2000" required></textarea>
 			</label>
 			<label class="k-consent"><input type="checkbox" name="k_consent" value="1" required> Saya setuju data saya digunakan untuk menghubungi saya terkait konsultasi ini.</label>
-			<button class="k-btn k-btn--primary" type="submit">Kirim permintaan konsultasi</button>
+			<button class="k-btn k-btn--primary" type="submit"><span>Kirim permintaan konsultasi</span> <?php echo kitasku_icon( 'arrow', 20 ); ?></button>
 			<p class="k-note">Gratis, tanpa kewajiban. Data Anda hanya digunakan untuk keperluan konsultasi.</p>
 		</form>
 		<?php

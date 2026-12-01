@@ -18,9 +18,15 @@ while ( have_posts() ) :
 		</div>
 	</header>
 	<div class="k-wrap k-wrap--narrow k-pagebody">
-		<?php if ( has_post_thumbnail() ) : ?>
-			<figure class="k-article__img"><?php the_post_thumbnail( 'k-hero' ); ?></figure>
-		<?php endif; ?>
+		<figure class="k-article__img">
+			<?php
+			if ( has_post_thumbnail() ) {
+				the_post_thumbnail( 'k-hero' );
+			} else {
+				echo kitasku_photo( kitasku_fallback_photo_name( get_the_ID() ), get_the_title(), 1200, 800, '', true ); // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+			?>
+		</figure>
 		<div class="k-prose"><?php the_content(); ?></div>
 
 		<aside class="k-callout k-callout--cta">

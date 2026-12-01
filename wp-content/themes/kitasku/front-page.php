@@ -30,6 +30,11 @@ $faq   = array_slice( $cur['faq_global'], 0, 6 );
 			</ul>
 		</div>
 
+		<div class="k-hero__side">
+		<figure class="k-hero__media">
+			<?php echo kitasku_photo( 'konsultasi-hero', 'Konsultan Kitasku berdiskusi dengan klien tentang visa dan KITAS', 1200, 800, '', true ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<figcaption class="k-hero__badge"><?php echo kitasku_icon( 'chat', 18 ); ?> Konsultasi gratis, tanpa kewajiban</figcaption>
+		</figure>
 		<aside class="k-finder" data-k-finder data-options="<?php echo esc_attr( kitasku_finder_json() ); ?>" aria-labelledby="finder-h">
 			<h2 id="finder-h">Cari visa yang tepat</h2>
 			<p>Pilih tujuan Anda — kami tunjukkan opsi yang relevan.</p>
@@ -40,6 +45,7 @@ $faq   = array_slice( $cur['faq_global'], 0, 6 );
 			<div class="k-finder__out" data-k-finder-out aria-live="polite"></div>
 			<noscript><p><a href="<?php echo esc_url( get_post_type_archive_link( 'layanan' ) ); ?>">Lihat semua layanan</a></p></noscript>
 		</aside>
+		</div>
 	</div>
 </section>
 
@@ -102,6 +108,7 @@ $faq   = array_slice( $cur['faq_global'], 0, 6 );
 			<h2>Lima langkah, satu pendamping</h2>
 			<p class="k-lead k-lead--dark">Tanpa antre, tanpa tebak-tebakan dokumen. Anda tahu apa yang terjadi di setiap tahap.</p>
 			<div class="k-actions"><?php kitasku_cta_buttons(); ?></div>
+			<?php echo kitasku_photo( 'rapat-tim', 'Tim berdiskusi menyiapkan dokumen visa', 1200, 800, 'k-photo--round' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</div>
 		<ol class="k-steps">
 			<?php
@@ -169,6 +176,7 @@ $faq   = array_slice( $cur['faq_global'], 0, 6 );
 			<?php if ( kitasku_wa_link() ) : ?>
 				<p><a class="k-btn k-btn--ghost" href="<?php echo esc_url( kitasku_wa_link( 'Halo kitasku, saya ingin konsultasi.' ) ); ?>" target="_blank" rel="noopener"><?php echo kitasku_icon( 'chat', 18 ); ?> Atau chat via WhatsApp</a></p>
 			<?php endif; ?>
+			<?php echo kitasku_photo( 'diskusi-dokumen', 'Konsultan menjelaskan dokumen visa kepada klien', 900, 1100, 'k-photo--round k-photo--tall' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</div>
 		<div class="k-card-form"><?php echo do_shortcode( '[kitasku_form]' ); ?></div>
 	</div>
