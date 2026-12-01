@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: dom, libxml, mbstring
+      - name: PHP lint
+        run: |
+          fail=0
+          while IFS= read -r f; do php -l "$f" >/dev/null || fail=1; done < <(find wp-content scripts -name '*.php')
+          exit $fail
+      - name: Parser test (HTML resmi contoh)
+        run: php scripts/test-parser.php tests/fixtures/E33G.html
+      - name: Build ZIP (uji)
+        run: python scripts/build_zips.py

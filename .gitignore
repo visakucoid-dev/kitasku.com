@@ -1,0 +1,9 @@
+dist/
+_research/
+.DS_Store
+Thumbs.db
+*.log
+*.local.php
+node_modules/
+.env
+wp-config.php

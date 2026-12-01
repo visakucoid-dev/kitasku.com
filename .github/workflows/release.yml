@@ -1,0 +1,33 @@
+name: Release
+# Membangun ZIP dan membuat GitHub Release. Situs WordPress yang memakai Kitasku Core
+# mengecek rilis terbaru dan memperbarui plugin/tema secara otomatis.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versi (mis. 1.0.1)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tentukan versi
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then V="${{ github.event.inputs.version }}"; else V="${GITHUB_REF_NAME#v}"; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Build
+        run: python scripts/build_zips.py --version "${{ steps.v.outputs.version }}"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          gh release create "v$V" dist/*.zip --title "Kitasku v$V" --generate-notes --target "${GITHUB_SHA}" || gh release upload "v$V" dist/*.zip --clobber

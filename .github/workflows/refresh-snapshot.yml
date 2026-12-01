@@ -1,0 +1,45 @@
+name: Refresh data resmi Imigrasi
+# Setiap pekan: ambil ulang data resmi → bila berubah, commit & rilis versi baru (situs auto-update).
+on:
+  schedule:
+    - cron: '17 2 * * 1'   # Senin 02:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Bangun snapshot
+        run: python scripts/build_snapshot.py --delay 1.0
+      - name: Commit & rilis jika berubah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # abaikan field generated_at saat membandingkan
+          python - <<'PY'
+          import json,subprocess,sys
+          p='wp-content/plugins/kitasku-core/data/official-snapshot.json'
+          new=json.load(open(p,encoding='utf-8')); new.pop('generated_at',None)
+          try:
+              old=json.loads(subprocess.check_output(['git','show','HEAD:'+p]).decode()); old.pop('generated_at',None)
+          except Exception:
+              old=None
+          open('/tmp/changed','w').write('1' if new!=old else '0')
+          PY
+          if [ "$(cat /tmp/changed)" = "1" ]; then
+            git config user.name "kitasku-bot"; git config user.email "bot@users.noreply.github.com"
+            git add wp-content/plugins/kitasku-core/data/official-snapshot.json
+            git commit -m "chore(data): refresh snapshot data resmi Imigrasi"
+            git push
+            LAST=$(git tag -l 'v*' --sort=-v:refname | head -1); LAST=${LAST:-v1.0.0}
+            IFS=. read -r MA MI PA <<< "${LAST#v}"; NEXT="$MA.$MI.$((PA+1))"
+            gh workflow run release.yml -f version="$NEXT"
+          else
+            echo "Tidak ada perubahan data resmi."
+          fi
