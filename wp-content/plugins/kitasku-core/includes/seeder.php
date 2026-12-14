@@ -187,7 +187,7 @@ function kitasku_service_excerpt( $svc ) {
 	if ( '' === $base ) {
 		$cats = kitasku_categories();
 		$cat  = isset( $cats[ $svc['cat'] ] ) ? $cats[ $svc['cat'] ]['label'] : 'Visa Indonesia';
-		$base = sprintf( 'Visa %1$s — %2$s. Panduan lengkap persyaratan resmi, biaya PNBP, masa tinggal, dan pendampingan pengurusan oleh kitasku.com (%3$s).', $svc['code'], $svc['name'], $cat );
+		$base = sprintf( 'Visa %1$s — %2$s. Panduan lengkap persyaratan resmi, masa tinggal, dan pendampingan pengurusan oleh kitasku.com (%3$s).', $svc['code'], $svc['name'], $cat );
 	}
 	return wp_trim_words( wp_strip_all_tags( $base ), 32, '…' );
 }
@@ -355,7 +355,7 @@ function kitasku_seed_posts() {
 		$id = wp_insert_post(
 			array(
 				'post_type'     => 'post',
-				'post_status'   => 'publish',
+				'post_status'   => ( ! empty( $a['needs_fees'] ) && ! kitasku_show_fees() ) ? 'draft' : 'publish',
 				'post_name'     => $a['slug'],
 				'post_title'    => $a['title'],
 				'post_excerpt'  => $a['excerpt'],
@@ -366,6 +366,9 @@ function kitasku_seed_posts() {
 		);
 		if ( $id && ! is_wp_error( $id ) ) {
 			$new[] = $id;
+			if ( ! empty( $a['needs_fees'] ) ) {
+				update_post_meta( $id, '_kitasku_needs_fees', 1 );
+			}
 			if ( ! empty( $a['kw'] ) ) {
 				update_post_meta( $id, '_kseo_focus', $a['kw'] );
 			}

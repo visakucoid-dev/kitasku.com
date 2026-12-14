@@ -21,7 +21,7 @@ function kseo_defaults() {
 		'title_year'      => 1,
 		'title_sep'       => '|',
 		'home_title'      => 'Jasa Visa, KITAS & KITAP Indonesia — Konsultasi Gratis',
-		'home_desc'       => 'Jasa pengurusan visa, KITAS & KITAP Indonesia: digital nomad E33G, investor E28A, pasangan WNI E31A, Golden Visa, VOA. Biaya & syarat resmi imigrasi.go.id, konsultasi gratis.',
+		'home_desc'       => 'Jasa pengurusan visa, KITAS & KITAP Indonesia: digital nomad E33G, investor E28A, pasangan WNI E31A, Golden Visa, VOA. Syarat resmi imigrasi.go.id, konsultasi gratis.',
 		'google_verify'   => '',
 		'bing_verify'     => '',
 		'yandex_verify'   => '',

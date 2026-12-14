@@ -24,6 +24,10 @@ Panduan lengkap: [docs/DEPLOY-RUMAHWEB.md](docs/DEPLOY-RUMAHWEB.md) · Strategi 
 
 Foto hero/section dari Pexels (lisensi Pexels): lihat `wp-content/themes/kitasku/assets/img/photos/CREDITS.txt`.
 
+## Harga/biaya disembunyikan (default)
+
+Semua biaya/harga (PNBP) tersembunyi di situs, SEO, FAQ, tabel, dan artikel. Untuk menampilkannya: *Settings → Kitasku → Tampilkan biaya resmi (PNBP)*. Artikel "Daftar Lengkap Biaya" otomatis jadi draf saat disembunyikan dan terbit lagi saat ditampilkan.
+
 ## Prinsip desain
 
 - **Data resmi, bukan karangan.** Biaya PNBP, masa tinggal, penjamin, dan proses tiap visa berasal dari imigrasi.go.id (snapshot + sinkron otomatis), lengkap dengan tanggal cek dan tautan sumber.

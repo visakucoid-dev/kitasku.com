@@ -54,7 +54,11 @@ function kvu_on_change( $post_id, $diff, $old, $new ) {
 	array_unshift( $log, array( 't' => time(), 'code' => $code, 'fields' => array_keys( $diff ) ) );
 	update_option( 'kvu_change_log', array_slice( $log, 0, 30 ), false );
 
-	$material = array_intersect( array_keys( $diff ), array( 'biaya', 'masa_tinggal', 'penjamin', 'syarat_khusus', 'pengajuan' ) );
+	$keys = array( 'biaya', 'masa_tinggal', 'penjamin', 'syarat_khusus', 'pengajuan' );
+	if ( function_exists( 'kitasku_show_fees' ) && ! kitasku_show_fees() ) {
+		$keys = array_diff( $keys, array( 'biaya' ) ); // harga disembunyikan: jangan publikasikan perubahan biaya
+	}
+	$material = array_intersect( array_keys( $diff ), $keys );
 	if ( ! $material || $n >= (int) apply_filters( 'kvu_max_change_posts_per_day', 6 ) ) {
 		return;
 	}

@@ -23,7 +23,7 @@ while ( have_posts() ) :
 
 	$intro = ( $svc && ! empty( $svc['intro'] ) ) ? $svc['intro'] : '';
 	if ( ! $intro && $svc ) {
-		$intro = sprintf( 'Visa %1$s — %2$s — adalah bagian dari klasifikasi visa resmi Direktorat Jenderal Imigrasi Indonesia. Di halaman ini kami merangkum ketentuan resmi (masa tinggal, biaya PNBP, penjamin, dan proses) yang disinkronkan otomatis dari imigrasi.go.id, lengkap dengan panduan praktis dan pendampingan dari kitasku.com.', $svc['code'], $svc['name'] );
+		$intro = sprintf( 'Visa %1$s — %2$s — adalah bagian dari klasifikasi visa resmi Direktorat Jenderal Imigrasi Indonesia. Di halaman ini kami merangkum ketentuan resmi (masa tinggal, ' . ( kitasku_show_fees() ? 'biaya PNBP, ' : '' ) . 'penjamin, dan proses) yang disinkronkan otomatis dari imigrasi.go.id, lengkap dengan panduan praktis dan pendampingan dari kitasku.com.', $svc['code'], $svc['name'] );
 	}
 	$cat_intro = ( $cslug && isset( $cur['cats'][ $cslug ] ) ) ? $cur['cats'][ $cslug ]['intro'] : '';
 	$faq       = $svc ? kitasku_service_faq( $svc ) : array();
@@ -158,7 +158,7 @@ while ( have_posts() ) :
 					<div class="k-official"><?php echo kitasku_lines_html( $f['ketentuan'], 'list' ); ?></div>
 				<?php endif; ?>
 				<?php if ( $is_visa && empty( $f ) ) : ?>
-					<p class="k-callout"><?php echo kitasku_icon( 'info', 20 ); ?> Kode ini merupakan kelompok/induk klasifikasi. Rincian biaya dan persyaratan tercantum pada varian turunannya — lihat “Layanan terkait” di bawah, atau tanyakan kepada kami.</p>
+					<p class="k-callout"><?php echo kitasku_icon( 'info', 20 ); ?> Kode ini merupakan kelompok/induk klasifikasi. Rincian persyaratan tercantum pada varian turunannya — lihat “Layanan terkait” di bawah, atau tanyakan kepada kami.</p>
 				<?php endif; ?>
 			</section>
 

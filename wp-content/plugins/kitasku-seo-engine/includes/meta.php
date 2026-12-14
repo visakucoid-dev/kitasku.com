@@ -45,11 +45,13 @@ function kseo_context() {
 		} elseif ( 'layanan' === $post->post_type ) {
 			$base  = kseo_text( $base );
 			$short = trim( preg_replace( '/\s*\([^)]*\)\s*/u', ' ', $base ) ); // buang keterangan dalam kurung
+			$fees  = function_exists( 'kitasku_show_fees' ) ? kitasku_show_fees() : true;
+			$what  = $fees ? 'Syarat, Biaya & Proses' : 'Syarat & Proses';
 			$ctx['title'] = kseo_pick_title(
 				array(
-					$short . ' — Syarat, Biaya & Proses ' . $year . ' ' . $sep . ' ' . $site,
-					$short . ' — Syarat, Biaya & Proses ' . $year,
-					$short . ' — Syarat & Biaya ' . $year . ' ' . $sep . ' ' . $site,
+					$short . ' — ' . $what . ' ' . $year . ' ' . $sep . ' ' . $site,
+					$short . ' — ' . $what . ' ' . $year,
+					$short . ' — Syarat ' . $year . ' ' . $sep . ' ' . $site,
 					$short . ' ' . $sep . ' ' . $site,
 					$base . ' ' . $sep . ' ' . $site,
 					$base,
@@ -85,7 +87,7 @@ function kseo_context() {
 			),
 			64
 		);
-		$ctx['desc']  = 'Katalog lengkap 110+ jenis visa & izin tinggal Indonesia sesuai klasifikasi resmi Imigrasi: kunjungan, kerja, investor, keluarga, Golden Visa, digital nomad. Syarat & biaya terbaru.';
+		$ctx['desc']  = 'Katalog lengkap 110+ jenis visa & izin tinggal Indonesia sesuai klasifikasi resmi Imigrasi: kunjungan, kerja, investor, keluarga, Golden Visa, digital nomad. Syarat & proses terbaru.';
 		$ctx['url']   = get_post_type_archive_link( 'layanan' );
 	} elseif ( is_home() ) {
 		$ctx['title'] = kseo_pick_title( array( 'Berita & Panduan Visa, KITAS Imigrasi Indonesia ' . $year . ' ' . $sep . ' ' . $site, 'Berita & Panduan Imigrasi ' . $sep . ' ' . $site ), 64 );
@@ -167,9 +169,9 @@ function kseo_post_description( $post ) {
 
 function kseo_page_descriptions() {
 	return array(
-		'faq'           => 'Jawaban pertanyaan umum soal visa, KITAS, KITAP Indonesia: beda visa & KITAS, digital nomad E33G, biaya, lama proses, overstay, dan dokumen yang diperlukan.',
+		'faq'           => 'Jawaban pertanyaan umum soal visa, KITAS, KITAP Indonesia: beda visa & KITAS, digital nomad E33G, lama proses, overstay, dan dokumen yang diperlukan.',
 		'kontak'        => 'Hubungi Kitasku untuk konsultasi gratis soal visa, KITAS & KITAP Indonesia. Isi formulir atau chat WhatsApp — kami balas secepatnya.',
-		'tentang-kami'  => 'Kitasku: pendamping pengurusan visa, KITAS & KITAP Indonesia yang transparan dan berbasis data resmi Imigrasi, dengan biaya negara dan biaya jasa dipisah.',
+		'tentang-kami'  => 'Kitasku: pendamping pengurusan visa, KITAS & KITAP Indonesia yang transparan dan berbasis data resmi Imigrasi.',
 		'blog'          => 'Berita dan panduan terbaru visa, KITAS, KITAP, dan kebijakan imigrasi Indonesia untuk ekspatriat, investor, dan keluarga campuran.',
 	);
 }

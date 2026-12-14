@@ -21,12 +21,12 @@ $faq   = array_slice( $cur['faq_global'], 0, 6 );
 		<div class="k-hero__copy">
 			<p class="k-eyebrow k-eyebrow--light"><?php echo kitasku_icon( 'shield', 16 ); ?> Pendamping resmi urusan keimigrasian Anda</p>
 			<h1>Visa, KITAS &amp; KITAP Indonesia — <em>diurus rapi, tanpa ribet.</em></h1>
-			<p class="k-lead">Dari Visa on Arrival hingga Golden Visa. Kami bantu cek kelayakan, menyiapkan dokumen, mengajukan lewat kanal resmi, dan memantau prosesnya. Semua biaya &amp; syarat resmi tampil jelas di setiap halaman.</p>
+			<p class="k-lead">Dari Visa on Arrival hingga Golden Visa. Kami bantu cek kelayakan, menyiapkan dokumen, mengajukan lewat kanal resmi, dan memantau prosesnya. Semua syarat resmi <?php echo kitasku_show_fees() ? '&amp; biaya ' : ''; ?>tampil jelas di setiap halaman.</p>
 			<div class="k-actions"><?php kitasku_cta_buttons(); ?></div>
 			<ul class="k-hero__pts">
 				<li><?php echo kitasku_icon( 'check', 18 ); ?> 110+ jenis visa &amp; izin tinggal</li>
 				<li><?php echo kitasku_icon( 'check', 18 ); ?> Data resmi, auto-update</li>
-				<li><?php echo kitasku_icon( 'check', 18 ); ?> Biaya negara &amp; jasa dipisah</li>
+				<li><?php echo kitasku_icon( 'check', 18 ); ?> <?php echo kitasku_show_fees() ? 'Biaya negara &amp; jasa dipisah' : 'Pendampingan dari awal sampai terbit'; ?></li>
 			</ul>
 		</div>
 
@@ -51,9 +51,9 @@ $faq   = array_slice( $cur['faq_global'], 0, 6 );
 
 <section class="k-trust">
 	<div class="k-wrap k-trust__grid">
-		<div><?php echo kitasku_icon( 'shield', 28 ); ?><strong>Sumber resmi</strong><span>Persyaratan &amp; biaya PNBP dari imigrasi.go.id</span></div>
+		<div><?php echo kitasku_icon( 'shield', 28 ); ?><strong>Sumber resmi</strong><span>Persyaratan <?php echo kitasku_show_fees() ? '&amp; biaya PNBP ' : ''; ?>dari imigrasi.go.id</span></div>
 		<div><?php echo kitasku_icon( 'refresh', 28 ); ?><strong>Selalu terbarui</strong><span>Disinkronkan otomatis, tanggal cek ditampilkan</span></div>
-		<div><?php echo kitasku_icon( 'doc', 28 ); ?><strong>Biaya transparan</strong><span>Biaya negara terpisah dari biaya jasa</span></div>
+		<div><?php echo kitasku_icon( 'doc', 28 ); ?><?php if ( kitasku_show_fees() ) : ?><strong>Biaya transparan</strong><span>Biaya negara terpisah dari biaya jasa</span><?php else : ?><strong>Penawaran jelas</strong><span>Rincian biaya diberikan saat konsultasi, tanpa kejutan</span><?php endif; ?></div>
 		<div><?php echo kitasku_icon( 'chat', 28 ); ?><strong>Konsultasi gratis</strong><span>Cek kelayakan sebelum Anda memutuskan</span></div>
 	</div>
 </section>
@@ -127,7 +127,7 @@ $faq   = array_slice( $cur['faq_global'], 0, 6 );
 			<h2>Elegan di tampilan, ketat di aturan</h2>
 		</header>
 		<div class="k-why">
-			<article><?php echo kitasku_icon( 'refresh', 30 ); ?><h3>Data resmi yang hidup</h3><p>Setiap halaman visa menampilkan masa tinggal, biaya PNBP, penjamin, dan proses langsung dari Imigrasi — dengan tanggal pemeriksaan terakhir dan tautan sumber.</p></article>
+			<article><?php echo kitasku_icon( 'refresh', 30 ); ?><h3>Data resmi yang hidup</h3><p>Setiap halaman visa menampilkan masa tinggal, <?php echo kitasku_show_fees() ? 'biaya PNBP, ' : ''; ?>penjamin, dan proses langsung dari Imigrasi — dengan tanggal pemeriksaan terakhir dan tautan sumber.</p></article>
 			<article><?php echo kitasku_icon( 'shield', 30 ); ?><h3>Patuh aturan</h3><p>Kami tidak menjanjikan jalan pintas. Kami memilih kode visa yang sesuai aktivitas Anda agar terhindar dari pelanggaran izin tinggal.</p></article>
 			<article><?php echo kitasku_icon( 'doc', 30 ); ?><h3>Dokumen siap, tanpa bolak-balik</h3><p>Checklist jelas, verifikasi sebelum pengajuan, termasuk legalisasi dan penerjemahan tersumpah bila diperlukan.</p></article>
 			<article><?php echo kitasku_icon( 'globe', 30 ); ?><h3>Siap melayani ekspatriat</h3><p>Layanan dalam Bahasa Indonesia dan English — sebelum maupun sesudah Anda tiba di Indonesia.</p></article>

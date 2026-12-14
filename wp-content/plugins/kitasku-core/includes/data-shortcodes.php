@@ -86,6 +86,9 @@ add_shortcode(
 	'kitasku_fee',
 	function ( $a ) {
 		$a = shortcode_atts( array( 'code' => '' ), $a );
+		if ( ! kitasku_show_fees() ) {
+			return 'hubungi kami untuk rincian';
+		}
 		$f = kitasku_facts_for( $a['code'] );
 		if ( empty( $f['biaya'] ) ) {
 			return 'lihat halaman resmi';
@@ -164,6 +167,9 @@ add_shortcode(
 			if ( empty( $f['biaya'] ) && empty( $f['masa_tinggal'] ) ) {
 				continue; // kode induk tanpa rincian
 			}
+			if ( ! kitasku_show_fees() && empty( $f['masa_tinggal'] ) ) {
+				continue;
+			}
 			$rows[ $svc['cat'] ][] = array( $code, $svc, $f );
 		}
 		if ( ! $rows ) {
@@ -174,12 +180,13 @@ add_shortcode(
 			if ( empty( $rows[ $cslug ] ) ) {
 				continue;
 			}
-			$out .= '<h3>' . esc_html( $cats[ $cslug ]['label'] ) . '</h3><div class="k-tablewrap"><table class="k-table"><thead><tr><th>Kode</th><th>Visa</th><th>Masa tinggal</th><th>Biaya resmi (PNBP)</th><th>Penjamin</th></tr></thead><tbody>';
+			$fees = kitasku_show_fees();
+			$out .= '<h3>' . esc_html( $cats[ $cslug ]['label'] ) . '</h3><div class="k-tablewrap"><table class="k-table"><thead><tr><th>Kode</th><th>Visa</th><th>Masa tinggal</th>' . ( $fees ? '<th>Biaya resmi (PNBP)</th>' : '' ) . '<th>Penjamin</th></tr></thead><tbody>';
 			foreach ( $rows[ $cslug ] as $r ) {
 				list( $code, $svc, $f ) = $r;
 				$stay = ! empty( $f['masa_tinggal'] ) ? ( kitasku_fact_duration( $f['masa_tinggal'] ) ?: kitasku_core_lines( $f['masa_tinggal'] )[0] ) : '—';
 				$fee  = ! empty( $f['biaya'] ) ? kitasku_core_lines( $f['biaya'] )[0] : '—';
-				$out .= '<tr><td><strong>' . esc_html( $code ) . '</strong></td><td>' . kitasku_link_for( $code, $svc['name'] ) . '</td><td>' . esc_html( $stay ) . '</td><td>' . esc_html( $fee ) . '</td><td>' . esc_html( kitasku_penjamin_short( isset( $f['penjamin'] ) ? $f['penjamin'] : '' ) ) . '</td></tr>';
+				$out .= '<tr><td><strong>' . esc_html( $code ) . '</strong></td><td>' . kitasku_link_for( $code, $svc['name'] ) . '</td><td>' . esc_html( $stay ) . '</td>' . ( $fees ? '<td>' . esc_html( $fee ) . '</td>' : '' ) . '<td>' . esc_html( kitasku_penjamin_short( isset( $f['penjamin'] ) ? $f['penjamin'] : '' ) ) . '</td></tr>';
 			}
 			$out .= '</tbody></table></div>';
 		}
@@ -196,12 +203,12 @@ add_shortcode(
 		if ( ! $codes ) {
 			return '';
 		}
-		$rows = array(
-			'Masa tinggal'     => 'masa_tinggal',
-			'Biaya resmi'      => 'biaya',
-			'Penjamin'         => 'penjamin',
-			'Persyaratan khusus' => 'syarat_khusus',
-		);
+		$rows = array( 'Masa tinggal' => 'masa_tinggal' );
+		if ( kitasku_show_fees() ) {
+			$rows['Biaya resmi'] = 'biaya';
+		}
+		$rows['Penjamin']           = 'penjamin';
+		$rows['Persyaratan khusus'] = 'syarat_khusus';
 		$out = '<div class="k-tablewrap"><table class="k-table k-table--compare"><thead><tr><th></th>';
 		foreach ( $codes as $c ) {
 			$s    = kitasku_service( $c );
@@ -244,5 +251,15 @@ add_shortcode(
 	function () {
 		$url = home_url( '/' );
 		return '<aside class="k-callout"><div><strong>Ingin mengutip data ini?</strong> Silakan, gratis. Mohon cantumkan sumber dengan tautan: <code>' . esc_html( '<a href="' . esc_url( get_permalink() ) . '">Kitasku.com — ' . get_the_title() . '</a>' ) . '</code>. Data asli bersumber dari <a href="https://www.imigrasi.go.id/wna/daftar-visa-indonesia" rel="noopener nofollow" target="_blank">imigrasi.go.id</a>; <a href="' . esc_url( $url ) . '">Kitasku</a> menyinkronkannya otomatis dan menampilkan tanggal pemeriksaan.</div></aside>';
+	}
+);
+
+/**
+ * [kitasku_fees]…[/kitasku_fees] — isi hanya tampil bila biaya diizinkan tampil.
+ */
+add_shortcode(
+	'kitasku_fees',
+	function ( $a, $content = '' ) {
+		return kitasku_show_fees() ? do_shortcode( $content ) : '';
 	}
 );

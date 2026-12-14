@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div class="k-topbar">
 	<div class="k-wrap k-topbar__in">
-		<span><?php echo kitasku_icon( 'shield', 16 ); ?> Data persyaratan &amp; biaya bersumber dari imigrasi.go.id — diperbarui otomatis</span>
+		<span><?php echo kitasku_icon( 'shield', 16 ); ?> Data persyaratan <?php echo kitasku_show_fees() ? '&amp; biaya ' : ''; ?>bersumber dari imigrasi.go.id — diperbarui otomatis</span>
 		<span class="k-topbar__r">
 			<?php if ( kitasku_opt( 'email' ) ) : ?>
 				<a href="mailto:<?php echo esc_attr( kitasku_opt( 'email' ) ); ?>"><?php echo esc_html( kitasku_opt( 'email' ) ); ?></a>

@@ -18,6 +18,14 @@ function kitasku_opt( $key, $default = '' ) {
 }
 
 /**
+ * Tampilkan biaya resmi (PNBP) di situs? Default: TIDAK (disembunyikan).
+ * Ubah di Settings → Kitasku → "Tampilkan biaya resmi".
+ */
+function kitasku_show_fees() {
+	return (bool) apply_filters( 'kitasku_show_fees', '' !== (string) kitasku_opt( 'show_fees', '' ) );
+}
+
+/**
  * Nomor WhatsApp internasional tanpa simbol (mis. 6281234567890).
  */
 function kitasku_wa_number() {
@@ -46,6 +54,16 @@ function kitasku_curated() {
 	static $data = null;
 	if ( null === $data ) {
 		$data = require KITASKU_CORE_DIR . 'data/curated.php';
+		if ( ! kitasku_show_fees() ) {
+			foreach ( $data['faq_global'] as $i => $f ) {
+				$data['faq_global'][ $i ][0] = str_replace( 'Syarat dan biaya resmi', 'Syarat resmi', $f[0] );
+				$data['faq_global'][ $i ][1] = str_replace(
+					array( 'Syarat dan biaya resmi terbaru', 'Biaya, masa tinggal, dan persyaratan pada setiap halaman', 'dan seluruh biaya PNBP dibayarkan langsung ke negara sesuai tarif resmi', 'Syarat dan biaya resmi' ),
+					array( 'Syarat resmi terbaru', 'Masa tinggal dan persyaratan pada setiap halaman', 'dan seluruh biaya negara dibayarkan langsung ke negara sesuai tarif resmi', 'Syarat resmi' ),
+					$f[1]
+				);
+			}
+		}
 	}
 	return $data;
 }
@@ -219,6 +237,10 @@ function kitasku_official_facts( $code, $post_id = 0 ) {
 			}
 		}
 	}
+	// Biaya disembunyikan: hapus dari seluruh tampilan (halaman, tabel, FAQ, meta SEO, schema).
+	if ( ! kitasku_show_fees() ) {
+		unset( $facts['biaya'] );
+	}
 	$facts['_checked_at'] = $at;
 	return $facts;
 }
@@ -278,3 +300,17 @@ function kitasku_date_id( $ts, $short = false ) {
 	$month = (int) wp_date( 'n', $ts ) - 1;
 	return (int) wp_date( 'j', $ts ) . ' ' . ( $short ? $abbr[ $month ] : $long[ $month ] ) . ' ' . wp_date( 'Y', $ts );
 }
+
+/**
+ * Saat biaya disembunyikan, bersihkan penyebutan "biaya PNBP" pada excerpt layanan yang sudah tersimpan.
+ */
+add_filter(
+	'get_the_excerpt',
+	function ( $ex ) {
+		if ( kitasku_show_fees() || false === stripos( $ex, 'biaya PNBP' ) ) {
+			return $ex;
+		}
+		return str_ireplace( array( 'biaya PNBP, ', 'biaya PNBP' ), '', $ex );
+	},
+	20
+);

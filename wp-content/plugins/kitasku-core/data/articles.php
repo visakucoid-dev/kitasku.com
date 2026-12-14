@@ -13,6 +13,7 @@ return array(
 
 array(
 	'slug'    => 'daftar-lengkap-biaya-visa-kitas-indonesia',
+	'needs_fees' => true,
 	'title'   => 'Daftar Lengkap Biaya Visa & KITAS Indonesia 2026 (Data Resmi Imigrasi)',
 	'cat'     => 'Panduan Visa',
 	'kw'      => 'biaya visa indonesia',
@@ -89,7 +90,7 @@ array(
 <tr><th scope="row">Jangka waktu</th><td>Hari – bulan (kunjungan) / terbit bersama ITAS</td><td>Umumnya 1–2 tahun, dapat diperpanjang</td><td>Jangka panjang</td></tr>
 <tr><th scope="row">Bekerja</th><td>Tidak (kunjungan)</td><td>Sesuai jenis izin</td><td>Sesuai ketentuan</td></tr>
 </tbody></table></div>
-<p>Selalu verifikasi detail terkini pada halaman resmi setiap kode — lihat <a href="/blog/daftar-lengkap-biaya-visa-kitas-indonesia/">tabel biaya & masa tinggal terbaru</a>.</p>
+<p>Selalu verifikasi detail terkini pada halaman resmi setiap kode — lihat <a href="/blog/kode-visa-indonesia-arti-a1-b1-c1-d1-e23-e28a-e31a-e33g/">kamus kode visa Indonesia</a>.</p>
 HTML
 ),
 
@@ -98,7 +99,7 @@ array(
 	'title'   => 'Panduan Visa Digital Nomad Indonesia (E33G): Syarat, Biaya, dan Proses',
 	'cat'     => 'Panduan Visa',
 	'kw'      => 'visa digital nomad indonesia',
-	'excerpt' => 'Semua yang perlu Anda tahu tentang visa digital nomad E33G: siapa yang memenuhi syarat, penghasilan minimum, biaya resmi, dokumen, dan kesalahan yang harus dihindari.',
+	'excerpt' => 'Semua yang perlu Anda tahu tentang visa digital nomad E33G: siapa yang memenuhi syarat, penghasilan minimum, dokumen, dan kesalahan yang harus dihindari.',
 	'content' => <<<'HTML'
 <p>[kitasku_link code="E33G" text="Visa Rumah Kedua Pekerja Jarak Jauh (E33G)"] adalah visa digital nomad resmi Indonesia. Anda dapat tinggal hingga <strong>[kitasku_stay code="E33G"]</strong> sambil bekerja untuk perusahaan di luar Indonesia — tanpa penjamin.</p>
 <h2>Siapa yang cocok?</h2>
@@ -107,9 +108,9 @@ array(
 <li>Freelancer dan konsultan dengan penghasilan dari luar negeri yang terdokumentasi.</li>
 <li>Founder yang digajikan oleh perusahaan yang berbadan hukum di luar Indonesia.</li>
 </ul>
-<h2>Biaya resmi</h2>
+[kitasku_fees]<h2>Biaya resmi</h2>
 <p>Total biaya PNBP menurut halaman resmi saat ini: <strong>[kitasku_fee code="E33G"]</strong> untuk masa tinggal 1 tahun. Rincian komponen:</p>
-[kitasku_fact code="E33G" field="biaya"]
+[kitasku_fact code="E33G" field="biaya"][/kitasku_fees]
 <h2>Syarat khusus (resmi)</h2>
 [kitasku_fact code="E33G" field="syarat_khusus"]
 <h2>Dokumen pengajuan</h2>
@@ -131,7 +132,7 @@ array(
 	'title'   => 'Visa Jangka Panjang Mana yang Cocok? Perbandingan E33G, E28A, E31A, dan E33F',
 	'cat'     => 'Panduan Visa',
 	'kw'      => 'perbandingan visa jangka panjang indonesia',
-	'excerpt' => 'Digital nomad, investor, pasangan WNI, atau pensiunan? Bandingkan masa tinggal, biaya, dan penjamin keempat visa jangka panjang paling populer.',
+	'excerpt' => 'Digital nomad, investor, pasangan WNI, atau pensiunan? Bandingkan masa tinggal, syarat, dan penjamin keempat visa jangka panjang paling populer.',
 	'content' => <<<'HTML'
 <p>Empat jalur paling populer untuk tinggal lebih dari beberapa bulan di Indonesia: [kitasku_link code="E33G" text="E33G (digital nomad)"], [kitasku_link code="E28A" text="E28A (investor)"], [kitasku_link code="E31A" text="E31A (pasangan WNI)"], dan [kitasku_link code="E33F" text="E33F (lansia/retirement)"]. Berikut perbandingan berdampingan berdasarkan data resmi terbaru.</p>
 [kitasku_compare codes="E33G,E28A,E31A,E33F"]
@@ -165,8 +166,8 @@ array(
 </ul>
 <h2>3. Ajukan di akun e-Visa</h2>
 <p>Unggah berkas PDF/JPEG, periksa data, lalu kirim. Pada banyak jenis visa, perpanjangan dilakukan oleh sponsor atau pemegang izin lewat akun e-Visa.</p>
-<h2>4. Bayar PNBP resmi</h2>
-<p>Biaya mengikuti tarif resmi; periksa nilai terbarunya di halaman visa Anda, misalnya [kitasku_link code="E33G"] atau [kitasku_link code="E31A"].</p>
+<h2>4. Pembayaran resmi</h2>
+<p>Pembayaran mengikuti tarif resmi negara. Tim kami menginformasikan rinciannya sesuai jenis izin Anda, misalnya [kitasku_link code="E33G"] atau [kitasku_link code="E31A"].</p>
 <h2>5. Pantau dan ikuti permintaan tambahan</h2>
 <p>Petugas dapat meminta dokumen tambahan atau wawancara. Respons cepat menjaga proses tetap lancar.</p>
 <p>Ingin proses yang dipantau profesional? Lihat <a href="/layanan/perpanjangan-kitas-itas/">layanan perpanjangan KITAS</a>.</p>
@@ -210,7 +211,7 @@ array(
 	'kw'      => 'visa on arrival indonesia',
 	'excerpt' => 'Apa itu VOA, siapa yang bisa memakainya, berapa lama bisa tinggal, dan apa yang tidak boleh dilakukan dengan VOA.',
 	'content' => <<<'HTML'
-<p><strong>Visa on Arrival (VOA)</strong> adalah visa kunjungan wisata yang diurus saat tiba di tempat pemeriksaan imigrasi tertentu atau dibayar lebih dulu secara elektronik. Rincian resmi untuk [kitasku_link code="B1" text="VOA B1"] ditampilkan di halaman layanan, termasuk biaya terbaru: <strong>[kitasku_fee code="B1"]</strong> dan masa tinggal <strong>[kitasku_stay code="B1"]</strong>.</p>
+<p><strong>Visa on Arrival (VOA)</strong> adalah visa kunjungan wisata yang diurus saat tiba di tempat pemeriksaan imigrasi tertentu atau dibayar lebih dulu secara elektronik. Rincian resmi untuk [kitasku_link code="B1" text="VOA B1"] ditampilkan di halaman layanan, termasuk masa tinggal terbaru: <strong>[kitasku_stay code="B1"]</strong>.</p>
 <h2>Siapa yang cocok memakai VOA?</h2>
 <ul>
 <li>Wisatawan dengan liburan singkat.</li>
@@ -232,9 +233,9 @@ array(
 	'title'   => 'Menikah dengan WNI: Panduan KITAS Pasangan (E31A) dan Jalan Menuju KITAP',
 	'cat'     => 'Panduan Visa',
 	'kw'      => 'kitas pasangan wni',
-	'excerpt' => 'Panduan WNA yang menikah dengan WNI: dokumen pernikahan, penjamin, biaya resmi E31A, dan gambaran menuju izin tinggal tetap.',
+	'excerpt' => 'Panduan WNA yang menikah dengan WNI: dokumen pernikahan, penjamin, persyaratan E31A, dan gambaran menuju izin tinggal tetap.',
 	'content' => <<<'HTML'
-<p>WNA yang menikah sah dengan Warga Negara Indonesia dapat mengajukan [kitasku_link code="E31A" text="visa keluarga E31A"]. Masa tinggal menurut data resmi: <strong>[kitasku_stay code="E31A"]</strong>; biaya resmi: <strong>[kitasku_fee code="E31A"]</strong>.</p>
+<p>WNA yang menikah sah dengan Warga Negara Indonesia dapat mengajukan [kitasku_link code="E31A" text="visa keluarga E31A"]. Masa tinggal menurut data resmi: <strong>[kitasku_stay code="E31A"]</strong>.</p>
 <h2>Dokumen kunci</h2>
 <ul>
 <li>Akta/buku nikah yang sah dan tercatat. Bila menikah di luar negeri: <strong>legalisasi</strong> dan <strong>terjemahan tersumpah</strong> (lihat <a href="/layanan/legalisasi-dokumen-penerjemah-tersumpah/">layanan legalisasi</a>).</li>
@@ -264,7 +265,7 @@ array(
 <li><strong>Rumah kedua</strong> (E33, E33A, E33B, E33C, E33E): Second Home, tenaga ahli, tokoh dunia, lansia 5 tahun.</li>
 <li><strong>Repatriasi & keturunan</strong> (E32A, E32B): mantan WNI dan keturunannya.</li>
 </ul>
-<h2>Cek biaya dan syarat terbaru</h2>
+<h2>Cek masa tinggal dan syarat terbaru</h2>
 [kitasku_fee_table match="Golden Visa"]
 <p>Persyaratan nilai investasi dan penempatan dana ditetapkan pemerintah dan dapat berubah; rujuk data resmi di tiap halaman. Mulai dari <a href="/kategori/investor/">kategori investor</a> atau <a href="/kategori/rumah-kedua/">rumah kedua</a>.</p>
 HTML
@@ -288,7 +289,7 @@ array(
 <li>Produksi film/serial/iklan dengan kru → C14 (+ izin produksi).</li>
 <li>Tinggal lama sambil bekerja jarak jauh → pertimbangkan [kitasku_link code="E33G"].</li>
 </ul>
-<p>Detail biaya dan masa tinggal terbaru ada di halaman masing-masing.</p>
+<p>Detail masa tinggal dan syarat terbaru ada di halaman masing-masing.</p>
 HTML
 ),
 
@@ -313,7 +314,7 @@ array(
 <li>Menyewa/membeli properti tidak otomatis memberi izin tinggal.</li>
 <li>Pantau tenggat perpanjangan — lihat <a href="/blog/cara-perpanjang-kitas-online-evisa/">panduan perpanjangan</a>.</li>
 </ul>
-<p>Bandingkan biaya dan masa tinggal di <a href="/blog/visa-mana-yang-cocok-e33g-e28a-e31a-e33f/">tabel perbandingan</a>.</p>
+<p>Bandingkan masa tinggal dan syarat di <a href="/blog/visa-mana-yang-cocok-e33g-e28a-e31a-e33f/">tabel perbandingan</a>.</p>
 HTML
 ),
 
@@ -403,9 +404,9 @@ array(
 	'cat'     => 'English',
 	'lang'    => 'en',
 	'kw'      => 'indonesia digital nomad visa',
-	'excerpt' => 'A practical English guide to the Indonesian remote worker visa E33G: who qualifies, official fees and stay, documents, and common mistakes.',
+	'excerpt' => 'A practical English guide to the Indonesian remote worker visa E33G: who qualifies, official stay and requirements, documents, and common mistakes.',
 	'content' => <<<'HTML'
-<p>The <strong>Second Home Remote Worker Visa (E33G)</strong> is Indonesia's official digital nomad visa. It lets you live in Indonesia for up to <strong>[kitasku_stay code="E33G"]</strong> while working for a company outside Indonesia. No sponsor is required. The current official total fee is <strong>[kitasku_fee code="E33G"]</strong> (see the breakdown below, synced automatically from the Immigration Directorate General).</p>
+<p>The <strong>Second Home Remote Worker Visa (E33G)</strong> is Indonesia's official digital nomad visa. It lets you live in Indonesia for up to <strong>[kitasku_stay code="E33G"]</strong> while working for a company outside Indonesia. No sponsor is required. [kitasku_fees] The current official total fee is <strong>[kitasku_fee code="E33G"]</strong> (see the breakdown below, synced automatically from the Immigration Directorate General).[/kitasku_fees]</p>
 <h2>Who qualifies?</h2>
 <ul>
 <li>Employees with a contract from a company incorporated outside Indonesia.</li>
@@ -414,8 +415,8 @@ array(
 </ul>
 <h2>Official requirements (synced)</h2>
 [kitasku_fact code="E33G" field="syarat_khusus"]
-<h2>Official fees</h2>
-[kitasku_fact code="E33G" field="biaya"]
+[kitasku_fees]<h2>Official fees</h2>
+[kitasku_fact code="E33G" field="biaya"][/kitasku_fees]
 <h2>Important limits</h2>
 <p>E33G is <em>not</em> a local work permit. Selling goods or services to the Indonesian market is prohibited unless required in your role. To serve Indonesian clients you need an appropriate company and permit (see <a href="/layanan/pendirian-pt-pma/">PT PMA</a>).</p>
 <h2>Common mistakes</h2>
@@ -430,13 +431,13 @@ array(
 	'cat'     => 'English',
 	'lang'    => 'en',
 	'kw'      => 'indonesia visa types',
-	'excerpt' => 'A clear English overview of Indonesian visa categories and codes — visit visas, work visas, investor, family, retirement and digital nomad — with official fees.',
+	'excerpt' => 'A clear English overview of Indonesian visa categories and codes — visit visas, work visas, investor, family, retirement and digital nomad.',
 	'content' => <<<'HTML'
 <p>Indonesian visas use letter-and-number codes. This guide explains the main categories so you can pick the right one before you apply.</p>
 <h2>Short-stay (visit) visas</h2>
 <ul>
-<li>[kitasku_link code="B1" text="B1 — Visa on Arrival"]: tourist visit, fee [kitasku_fee code="B1"].</li>
-<li>[kitasku_link code="C1" text="C1 — Tourist visit visa (single entry)"]: fee [kitasku_fee code="C1"], stay [kitasku_stay code="C1"].</li>
+<li>[kitasku_link code="B1" text="B1 — Visa on Arrival"]: tourist visit.</li>
+<li>[kitasku_link code="C1" text="C1 — Tourist visit visa (single entry)"]: stay [kitasku_stay code="C1"].</li>
 <li>[kitasku_link code="D1" text="D1 — Tourist (multiple entry)"] and [kitasku_link code="D2" text="D2 — Business (multiple entry)"].</li>
 </ul>
 <h2>Long-stay visas and stay permits (KITAS)</h2>

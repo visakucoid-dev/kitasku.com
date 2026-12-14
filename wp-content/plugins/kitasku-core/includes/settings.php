@@ -26,6 +26,7 @@ function kitasku_biz_fields() {
 		'youtube'    => array( 'URL YouTube', 'url', '' ),
 		'tiktok'     => array( 'URL TikTok', 'url', '' ),
 		'lead_email' => array( 'Email penerima notifikasi lead (default: admin)', 'email', '' ),
+		'show_fees'  => array( 'Tampilkan biaya resmi (PNBP) di situs', 'checkbox', '' ),
 	);
 }
 
@@ -49,6 +50,9 @@ add_action(
 					foreach ( kitasku_biz_fields() as $key => $f ) {
 						$v = isset( $in[ $key ] ) ? wp_unslash( $in[ $key ] ) : '';
 						switch ( $f[1] ) {
+							case 'checkbox':
+								$out[ $key ] = ! empty( $in[ $key ] ) ? '1' : '';
+								break;
 							case 'url':
 								$out[ $key ] = esc_url_raw( $v );
 								break;
@@ -82,7 +86,9 @@ function kitasku_render_settings() {
 	foreach ( kitasku_biz_fields() as $key => $f ) {
 		$val = isset( $opts[ $key ] ) ? $opts[ $key ] : $f[2];
 		echo '<tr><th scope="row"><label for="kb_' . esc_attr( $key ) . '">' . esc_html( $f[0] ) . '</label></th><td>';
-		if ( 'textarea' === $f[1] ) {
+		if ( 'checkbox' === $f[1] ) {
+			printf( '<label><input id="kb_%1$s" type="checkbox" name="kitasku_biz[%1$s]" value="1" %2$s> Aktif <span class="description">— bila mati (default), semua biaya/harga disembunyikan dan pengunjung diarahkan ke konsultasi.</span></label>', esc_attr( $key ), checked( '1', (string) $val, false ) );
+		} elseif ( 'textarea' === $f[1] ) {
 			printf( '<textarea id="kb_%1$s" name="kitasku_biz[%1$s]" rows="3" class="large-text">%2$s</textarea>', esc_attr( $key ), esc_textarea( $val ) );
 		} else {
 			printf( '<input id="kb_%1$s" type="%3$s" name="kitasku_biz[%1$s]" value="%2$s" class="regular-text">', esc_attr( $key ), esc_attr( $val ), esc_attr( $f[1] ) );
@@ -107,3 +113,28 @@ add_action(
 		echo '<div class="notice notice-info"><p><strong>Kitasku:</strong> Lengkapi <a href="' . esc_url( $url ) . '">data kontak bisnis</a> (WhatsApp, email, alamat) agar tombol konsultasi, footer, dan schema SEO tampil lengkap.</p></div>';
 	}
 );
+
+
+/**
+ * Artikel "daftar biaya" hanya relevan bila biaya ditampilkan: draf saat disembunyikan,
+ * terbit kembali saat ditampilkan (hanya artikel bawaan, ditandai meta _kitasku_needs_fees).
+ */
+add_action(
+	'update_option_kitasku_biz',
+	function () {
+		kitasku_sync_fee_posts();
+	}
+);
+
+function kitasku_sync_fee_posts() {
+	$opts  = (array) get_option( 'kitasku_biz', array() );
+	$show  = ! empty( $opts['show_fees'] );
+	$posts = get_posts( array( 'post_type' => 'post', 'post_status' => array( 'publish', 'draft' ), 'posts_per_page' => 20, 'meta_key' => '_kitasku_needs_fees', 'meta_value' => 1, 'no_found_rows' => true ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	foreach ( $posts as $p ) {
+		if ( $show && 'draft' === $p->post_status ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'publish' ) );
+		} elseif ( ! $show && 'publish' === $p->post_status ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
+		}
+	}
+}

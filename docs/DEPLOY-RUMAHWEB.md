@@ -18,7 +18,7 @@ Semua berjalan **di dalam WordPress yang sudah ada** di Rumahweb. Tidak ada peru
 ## B. Isi sekali (±3 menit) — data nyata bisnis
 
 **Settings → Kitasku**: WhatsApp (format `62812…`), email, telepon, alamat, jam layanan, URL sosial media.
-Kosong = tidak tampil (tidak ada data palsu). Data ini otomatis masuk header, footer, tombol WhatsApp, dan schema SEO.
+Kosong = tidak tampil (tidak ada data palsu). Kotak **“Tampilkan biaya resmi (PNBP)”** default mati: semua harga/biaya disembunyikan; centang bila ingin menampilkannya. Data ini otomatis masuk header, footer, tombol WhatsApp, dan schema SEO.
 
 ## C. Satu langkah yang tidak bisa diotomatisasi siapa pun
 

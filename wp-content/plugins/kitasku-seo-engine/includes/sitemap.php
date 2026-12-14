@@ -229,7 +229,8 @@ function kseo_serve_llms() {
 	$name = kseo_text( get_bloginfo( 'name' ) );
 	$out  = '# ' . $name . "\n\n";
 	$out .= '> ' . kseo_text( get_bloginfo( 'description' ) ) . "\n\n";
-	$out .= "Kitasku adalah layanan pendamping pengurusan visa, KITAS dan KITAP di Indonesia. Setiap halaman visa memuat data resmi (masa tinggal, biaya PNBP, penjamin, proses) yang disinkronkan otomatis dari imigrasi.go.id beserta tanggal pemeriksaan terakhir dan tautan sumber. Situs bukan bagian dari Direktorat Jenderal Imigrasi.\n\n";
+	$fees = function_exists( 'kitasku_show_fees' ) && kitasku_show_fees();
+	$out .= 'Kitasku adalah layanan pendamping pengurusan visa, KITAS dan KITAP di Indonesia. Setiap halaman visa memuat data resmi (masa tinggal, ' . ( $fees ? 'biaya PNBP, ' : '' ) . "penjamin, proses) yang disinkronkan otomatis dari imigrasi.go.id beserta tanggal pemeriksaan terakhir dan tautan sumber. Situs bukan bagian dari Direktorat Jenderal Imigrasi.\n\n";
 	$out .= "## Halaman utama\n";
 	$out .= '- [Katalog layanan](' . get_post_type_archive_link( 'layanan' ) . "): seluruh visa & izin tinggal Indonesia\n";
 	$out .= '- [FAQ](' . home_url( '/faq/' ) . "): pertanyaan umum visa, KITAS, KITAP\n";
@@ -243,7 +244,7 @@ function kseo_serve_llms() {
 		}
 		$out .= "\n";
 	}
-	$out .= "## Catatan\n- Bahasa: Indonesia (dengan ringkasan English di halaman visa).\n- Biaya resmi negara (PNBP) dinyatakan terpisah dari biaya jasa.\n- Sumber utama: https://www.imigrasi.go.id/wna/daftar-visa-indonesia\n";
+	$out .= "## Catatan\n- Bahasa: Indonesia (dengan ringkasan English di halaman visa).\n" . ( $fees ? "- Biaya resmi negara (PNBP) dinyatakan terpisah dari biaya jasa.\n" : "- Rincian biaya diberikan saat konsultasi.\n" ) . "- Sumber utama: https://www.imigrasi.go.id/wna/daftar-visa-indonesia\n";
 	status_header( 200 );
 	header( 'Content-Type: text/plain; charset=utf-8' );
 	header( 'Cache-Control: public, max-age=3600' );
