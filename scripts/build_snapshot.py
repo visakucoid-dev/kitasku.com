@@ -14,6 +14,7 @@ import argparse
 import html
 import json
 import re
+import ssl
 import sys
 import time
 import urllib.request
@@ -42,9 +43,21 @@ FIELD_MAP = {
 }
 
 
+# www.imigrasi.go.id tidak mengirim sertifikat perantaranya (DigiCert). Kita tambahkan sertifikat
+# publik itu sebagai bahan rantai; verifikasi TLS tetap penuh (TIDAK dimatikan).
+CERT = ROOT / "wp-content" / "plugins" / "kitasku-visa-updates" / "certs" / "digicert-g5-tls-rsa4096-sha384-2021-ca1.pem"
+
+
+def _ssl_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    if CERT.exists():
+        ctx.load_verify_locations(cafile=str(CERT))
+    return ctx
+
+
 def fetch(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "id"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=30, context=_ssl_context()) as r:
         return r.read().decode("utf-8", "replace")
 
 

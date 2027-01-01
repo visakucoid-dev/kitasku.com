@@ -15,19 +15,53 @@ function kvu_compare_keys() {
 	return array( 'masa_tinggal', 'biaya', 'penjamin', 'pengajuan', 'syarat_khusus', 'ketentuan', 'proses' );
 }
 
+/**
+ * Bundel CA = bundel bawaan WordPress + sertifikat perantara DigiCert.
+ * www.imigrasi.go.id tidak mengirim sertifikat perantaranya sendiri, sehingga verifikasi TLS gagal
+ * di klien yang ketat. Verifikasi TIDAK dimatikan; kita hanya melengkapi rantainya.
+ *
+ * @return string Path bundel gabungan, atau '' bila gagal dibuat (maka memakai bundel bawaan WP).
+ */
+function kvu_ca_bundle() {
+	$inter = dirname( __DIR__ ) . '/certs/digicert-g5-tls-rsa4096-sha384-2021-ca1.pem';
+	$base  = ABSPATH . WPINC . '/certificates/ca-bundle.crt';
+	if ( ! is_readable( $inter ) || ! is_readable( $base ) ) {
+		return '';
+	}
+	$up = wp_upload_dir( null, false );
+	if ( empty( $up['basedir'] ) ) {
+		return '';
+	}
+	$dir  = trailingslashit( $up['basedir'] ) . 'kitasku';
+	$file = $dir . '/ca-bundle.crt';
+	if ( is_readable( $file ) && filemtime( $file ) >= max( filemtime( $inter ), filemtime( $base ) ) ) {
+		return $file;
+	}
+	if ( ! wp_mkdir_p( $dir ) ) {
+		return '';
+	}
+	$data = file_get_contents( $base ) . "\n" . file_get_contents( $inter );
+	if ( false === file_put_contents( $file, $data, LOCK_EX ) ) {
+		return '';
+	}
+	return $file;
+}
+
 function kvu_fetch_code( $code ) {
-	$url = KVU_BASE_URL . rawurlencode( $code );
-	$res = wp_remote_get(
-		$url,
-		array(
-			'timeout'     => 20,
-			'redirection' => 3,
-			'headers'     => array(
-				'User-Agent'      => 'Mozilla/5.0 (compatible; KitaskuBot/1.0; +' . home_url( '/' ) . ')',
-				'Accept-Language' => 'id',
-			),
-		)
+	$url  = KVU_BASE_URL . rawurlencode( $code );
+	$args = array(
+		'timeout'     => 20,
+		'redirection' => 3,
+		'headers'     => array(
+			'User-Agent'      => 'Mozilla/5.0 (compatible; KitaskuBot/1.0; +' . home_url( '/' ) . ')',
+			'Accept-Language' => 'id',
+		),
 	);
+	$bundle = kvu_ca_bundle();
+	if ( $bundle ) {
+		$args['sslcertificates'] = $bundle;
+	}
+	$res = wp_remote_get( $url, $args );
 	if ( is_wp_error( $res ) ) {
 		return $res;
 	}
