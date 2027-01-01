@@ -126,10 +126,38 @@ add_action(
 	}
 );
 
+/**
+ * Tandai artikel "Pembaruan" lama yang memuat bagian biaya resmi (dibuat sebelum saklar harga ada),
+ * agar ikut disembunyikan/ditampilkan mengikuti saklar.
+ */
+function kitasku_flag_legacy_fee_posts() {
+	$cands = get_posts( array( 'post_type' => 'post', 'post_status' => array( 'publish', 'draft' ), 'posts_per_page' => 100, 's' => 'Biaya resmi (PNBP)', 'no_found_rows' => true ) );
+	foreach ( $cands as $p ) {
+		if ( false !== strpos( $p->post_content, 'Biaya resmi (PNBP)' ) && ! get_post_meta( $p->ID, '_kitasku_needs_fees', true ) ) {
+			update_post_meta( $p->ID, '_kitasku_needs_fees', 1 );
+		}
+	}
+}
+
+/** Jalan otomatis (tanpa login admin) saat status saklar berubah atau setelah pembaruan plugin. */
+add_action(
+	'init',
+	function () {
+		$opts  = (array) get_option( 'kitasku_biz', array() );
+		$state = ( ! empty( $opts['show_fees'] ) ? '1' : '0' ) . ':2';
+		if ( get_option( 'kitasku_fee_state' ) !== $state ) {
+			kitasku_sync_fee_posts();
+			update_option( 'kitasku_fee_state', $state, false );
+		}
+	},
+	30
+);
+
 function kitasku_sync_fee_posts() {
+	kitasku_flag_legacy_fee_posts();
 	$opts  = (array) get_option( 'kitasku_biz', array() );
 	$show  = ! empty( $opts['show_fees'] );
-	$posts = get_posts( array( 'post_type' => 'post', 'post_status' => array( 'publish', 'draft' ), 'posts_per_page' => 20, 'meta_key' => '_kitasku_needs_fees', 'meta_value' => 1, 'no_found_rows' => true ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	$posts = get_posts( array( 'post_type' => 'post', 'post_status' => array( 'publish', 'draft' ), 'posts_per_page' => 100, 'meta_key' => '_kitasku_needs_fees', 'meta_value' => 1, 'no_found_rows' => true ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	foreach ( $posts as $p ) {
 		if ( $show && 'draft' === $p->post_status ) {
 			wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'publish' ) );

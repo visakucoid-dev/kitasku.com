@@ -62,6 +62,13 @@ function kvu_on_change( $post_id, $diff, $old, $new ) {
 	if ( ! $material || $n >= (int) apply_filters( 'kvu_max_change_posts_per_day', 6 ) ) {
 		return;
 	}
+	// Anti-duplikat: perubahan bidang yang sama pada kode visa yang sama tidak diposting lagi dalam 30 hari
+	// (mencegah artikel berulang bila halaman resmi bolak-balik berubah format).
+	$sig = 'kvu_cp_' . md5( $code . '|' . implode( ',', $material ) );
+	if ( get_transient( $sig ) ) {
+		return;
+	}
+	set_transient( $sig, 1, 30 * DAY_IN_SECONDS );
 	set_transient( $key, $n + 1, DAY_IN_SECONDS );
 
 	$labels = kvu_field_labels();
@@ -91,5 +98,8 @@ function kvu_on_change( $post_id, $diff, $old, $new ) {
 		'post_author'   => kvu_author_id(),
 		'post_category' => array_filter( array( kvu_term_id( 'Pembaruan Visa' ) ) ),
 	);
-	wp_insert_post( $post );
+	$new_id = wp_insert_post( $post );
+	if ( $new_id && ! is_wp_error( $new_id ) && in_array( 'biaya', $material, true ) ) {
+		update_post_meta( $new_id, '_kitasku_needs_fees', 1 ); // ikut saklar tampilkan/sembunyikan harga
+	}
 }
